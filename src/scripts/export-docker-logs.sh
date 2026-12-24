@@ -1,0 +1,1 @@
+docker cp alpha-chain-x:/app/logs ./logs

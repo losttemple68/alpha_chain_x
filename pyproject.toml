@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alpha-chain-x"
+dynamic = ["version"]
+description = ''
+requires-python = ">=3.12, <3.13"
+authors = [
+  { name = "losttemple", email = "losttemple68@gmail.com" },
+]
+dependencies = [
+  "fastapi[standard]==0.135.1",
+  "sqlalchemy==2.0.48",
+  "asyncpg==0.31.0",
+  "passlib==1.7.4",
+  "bcrypt==3.2.0",
+  "psycopg2-binary==2.9.11",
+  "redis==7.4.0",
+  "hiredis==3.3.1",
+  "fastapi-mail==1.6.2",
+  "setuptools==82.0.1",
+  "PyJWT==2.10.1",
+  "aiohttp==3.13.5",
+  "pandas==3.0.3",
+  "TA-Lib==0.6.8",
+  "alembic==1.18.5",
+  "pandas-ta==0.4.71b0",
+]
+
+
+[tool.hatch.version]
+path = "src/alpha_chain_x/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/alpha_chain_x tests}"
+
+[tool.coverage.run]
+source_pkgs = ["alpha_chain_x", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/alpha_chain_x/__about__.py",
+]
+
+[tool.coverage.paths]
+alpha_chain_x = ["src/alpha_chain_x", "*/alpha-chain-x/src/alpha_chain_x"]
+tests = ["tests", "*/alpha-chain-x/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]

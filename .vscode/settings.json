@@ -1,0 +1,37 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/.pytest_cache": true,
+        "**/.venv": true,
+        "**/env": true,
+        "**/dump": true
+    },
+    // 只分析当前打开的文件，不扫描整个项目全局
+    "python.analysis.diagnosticMode": "openFilesOnly",
+    // 关闭严格类型检查，省大量内存
+    "python.analysis.typeCheckingMode": "off",
+    // 排除虚拟环境、缓存，logs这里不进analysis排除，日志文件你要手动打开看
+    "python.analysis.exclude": [
+        "**/.venv/**",
+        "**/env/**",
+        "**/__pycache__/**",
+        "**/dump/**"
+    ],
+    // 关键：只禁止监听日志变更，文件仍然可以打开查看！
+    "files.watcherExclude": {
+        "**/.venv/**": true,
+        "**/env/**": true,
+        "**/__pycache__/**": true,
+        "**/dump/**": true,
+        "**/logs/**": true,
+        "**/*.log": true,
+        "**/*.tick": true,
+        "**/*.snapshot": true
+    },
+    "python.analysis.autoImportCompletions": false,
+    "python.analysis.useLibraryCodeForTypes": false,
+    "python.terminal.activateEnvironment": false,
+    "python.environments.autoDetect": false
+}
