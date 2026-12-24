@@ -1,0 +1,181 @@
+# Copyright (c) 2026 losttemple
+# Licensed under the MIT License with Additional Terms. See LICENSE for details.
+
+"""系统常量定义"""
+from decimal import Decimal
+
+DECIMAL_ZERO = Decimal("0")
+DECIMAL_PRECISION = 12
+
+
+class CaptchaConstants:
+    """验证码相关常量"""
+    EXPIRATION_SECONDS = 3000        # 验证码有效期（秒）
+    REQUEST_INTERVAL = 60           # 验证码请求最小间隔（秒）
+    DEFAULT_DIGITS = 6              # 默认验证码位数
+
+
+class MessageKeys:
+    """消息键常量类"""
+
+    class Common:
+        """通用消息键"""
+        # 操作结果
+        OPERATION_SUCCESS       = "OPERATION_SUCCESS"        # 操作成功
+        OPERATION_FAILED        = "OPERATION_FAILED"         # 操作失败
+        # 系统错误
+        SYSTEM_ERROR            = "SYSTEM_ERROR"             # 系统内部错误
+        # 参数相关
+        PARAM_ERROR             = "PARAM_ERROR"              # 参数错误（通用）
+        VALIDATION_ERROR        = "VALIDATION_ERROR"         # 参数验证失败（具体到校验规则）
+        # 加密相关
+        INVALID_TOKEN_OR_KEY    = "INVALID_TOKEN_OR_KEY"     # 无效的token或密钥
+        ENCRYPTION_FAILED       = "ENCRYPTION_FAILED"        # 加密失败
+        DECRYPTION_FAILED       = "DECRYPTION_FAILED"        # 解密失败
+
+        SUPPORTED_METADATA_SUCCESS = "SUPPORTED_METADATA_SUCCESS"   # 获取支持的元数据成功
+
+
+
+    class Auth:
+        """认证授权相关消息键"""
+        # 邀请码相关
+        INVALID_INVITE_CODE     = "INVALID_INVITE_CODE"       # 邀请码无效或已过期
+        # 验证码相关
+        CAPTCHA_SENT_SUCCESS    = "CAPTCHA_SENT_SUCCESS"      # 验证码发送成功
+        CAPTCHA_SENT_FAILED     = "CAPTCHA_SENT_FAILED"       # 验证码发送失败
+        INVALID_CAPTCHA         = "INVALID_CAPTCHA"           # 验证码无效或已过期
+        INVALID_CAPTCHA_TYPE    = "INVALID_CAPTCHA_TYPE"      # 验证码类型错误
+        # 注册相关
+        REGISTER_SUCCESS        = "REGISTER_SUCCESS"          # 注册成功
+        REGISTER_FAILED         = "REGISTER_FAILED"           # 注册失败
+        USER_ALREADY_EXISTS     = "USER_ALREADY_EXISTS"       # 用户已存在（手机号/邮箱等重复）
+        RESET_PASSWORD_SUCCESS  = "RESET_PASSWORD_SUCCESS"    # 重置密码成功
+        # 密码相关
+        PASSWORD_TOO_SHORT      = "PASSWORD_TOO_SHORT"        # 密码长度不足最小要求
+        PASSWORD_NO_UPPERCASE   = "PASSWORD_NO_UPPERCASE"     # 密码缺少大写字母
+        PASSWORD_NO_LOWERCASE   = "PASSWORD_NO_LOWERCASE"     # 密码缺少小写字母
+        PASSWORD_NO_DIGIT       = "PASSWORD_NO_DIGIT"         # 密码缺少数字
+        PASSWORD_NO_SPECIAL_CHAR = "PASSWORD_NO_SPECIAL_CHAR" # 密码缺少特殊字符
+        PASSWORD_WEAK_PATTERN   = "PASSWORD_WEAK_PATTERN"     # 密码属于常见弱密码模式
+        PASSWORD_SEQUENTIAL_CHARS = "PASSWORD_SEQUENTIAL_CHARS"  # 密码包含连续字符
+        PASSWORD_ERROR          = "PASSWORD_ERROR"
+        # 登录相关
+        LOGIN_SUCCESS           = "LOGIN_SUCCESS"              # 登录成功
+        LOGIN_FAILED            = "LOGIN_FAILED"               # 登录失败
+        USER_NOT_FOUND          = "USER_NOT_FOUND"             # 用户不存在（账号未注册）
+
+
+    class Account:
+        BIND_API_KEY_SUCCESS    = "BIN_API_KEY_SUCCESS"
+        BIND_API_KEY_FAILED     = "BIN_API_KEY_FAILED"
+        API_KEY_REQUIRED        = "API_KEY_REQUIRED"
+        API_SECRET_REQUIRED     = "API_SECRET_REQUIRED"
+        EXCHANGE_REQUIRED       = "EXCHANGE_REQUIRED"
+        API_KEY_EXIST           = "API_KEY_EXIST"
+        API_KEY_NOT_EXIST       = "API_KEY_NOT_EXIST"
+        UNBIND_API_KEY_FAILED   = "UNBIND_API_KEY_FAILED"
+        UNBIND_API_KEY_SUCCESS  = "UNBIND_API_KEY_SUCCESS"
+        GET_API_KEYS_SUCCESS    = "GET_API_KEYS_SUCCESS"
+        GET_API_KEYS_FAILED     = "GET_API_KEYS_FAILED"
+        API_VERIFY_FAILED       = "API_VERIFY_FAILED"
+        ACTIVE_API_KEY          = "ACTIVE_API_KEY"
+
+        UPDATE_API_KEY_NAME_SUCCESS = "UPDATE_API_KEY_NAME_SUCCESS"
+        UPDATE_API_KEY_NAME_FAILED = "UPDATE_API_KEY_NAME_FAILED"
+
+
+
+    class Strategy:
+        RPC_TIMEOUT                 =  "RPC_TIMEOUT"
+
+        UNSUPPORTED_STRATEGY_TYPE       = "UNSUPPORTED_STRATEGY_TYPE"
+        STRATEGY_CONFIG_CREATE_FAILED   = "STRATEGY_CONFIG_CREATE_FAILED"
+        STRATEGY_CONFIG_CREATE_SUCESS   = "STRATEGY_CONFIG_CREATE_SUCESS"
+        STRATEGY_MODEL_GET_SUCCESS      = "STRATEGY_MODEL_GET_SUCCESS"
+        STRATEGY_CONFIG_LIST_GET_SUCCESS = "STRATEGY_CONFIG_LIST_GET_SUCCESS"
+        STRATEGY_CONFIG_GET_SUCCESS     = "STRATEGY_CONFIG_GET_SUCCESS"
+        STRATEGY_CONFIG_GET_FAILED      = "STRATEGY_CONFIG_GET_FAILED"
+        STRATEGY_CONFIG_NOT_EXIST       = "STRATEGY_CONFIG_NOT_EXIST"
+        STRATEGY_CONFIG_MANAGE_FAILED   = "STRATEGY_CONFIG_MANAGE_FAILED"
+        STRATEGY_CONFIG_MANAGE_SUCCESS  = "STRATEGY_CONFIG_MANAGE_SUCCESS"
+        STRATEGY_CREATE_SUCCESS         = "STRATEGY_CREATE_SUCCESS"
+        RUNNING_STRATEGY_CANNOT_DELETE_CONFIG = "RUNNING_STRATEGY_CANNOT_DELETE_CONFIG" 
+        STRATEGY_OPERATE_SUCCESS        = "STRATEGY_OPERATE_SUCCESS"
+        INVALID_STRATEGY_CONFIG_ID      = "INVALID_STRATEGY_CONFIG_ID"
+        FAILED_GET_KLINE_DATA           = "FAILED_GET_KLINE_DATA"
+        # 策略参数
+        STRATEGY_CONFIG_DELETE_SUCCESS  = "STRATEGY_CONFIG_DELETE_SUCCESS"
+        STRATEGY_CONFIG_DELETE_FAILED   = "STRATEGY_CONFIG_DELETE_FAILED"
+        STRATEGY_CONFIG_DELETE_NOT_EXIST = "STRATEGY_CONFIG_DELETE_NOT_EXIST"
+        STRATEGY_CONFIG_UPDATE_FAILED   = "STRATEGY_CONFIG_UPDATE_FAILED"
+        STRATEGY_CONFIG_UPDATE_SUCESS  = "STRATEGY_CONFIG_UPDATE_SUCESS"
+        ERROR_ALREADY_SAME_SIDE_STRATEGY_RUNNING = "ERROR_ALREADY_SAME_SIDE_STRATEGY_RUNNING"
+        START_STRATEGY_INSTANCE_ERROR = "START_STRATEGY_INSTANCE_ERROR"
+
+        # 策略实例
+        STRATEGY_LIST_GET_SUCCESS       = "STRATEGY_LIST_GET_SUCCESS"
+        STRATEGY_POSITION_LIST_GET_SUCCESS = "STRATEGY_POSITION_LIST_GET_SUCCESS"
+        STRATEGY_RISK_GET_SUCCESS       = "STRATEGY_RISK_GET_SUCCESS"
+        STRATEGY_RISK_NOT_EXIST         = "STRATEGY_RISK_NOT_EXIST"
+        STRATEGY_INSTANCE_START_FAILED = "STRATEGY_INSTANCE_START_FAILED"
+        STRATEGY_POSITION_NOT_EXIST      = "STRATEGY_POSITION_NOT_EXIST"
+        STRATEGY_ORDER_SNAP_GET_SUCCESS = "STRATEGY_ORDER_SNAP_GET_SUCCESS"
+        STRATEGY_LOG_GET_SUCCESS        = "STRATEGY_LOG_GET_SUCCESS"
+
+        STRATEGY_INSTANCE_NOT_EXIST = "STRATEGY_INSTANCE_NOT_EXIST"
+        STRATEGY_INSTANCE_NOT_YOURS = "STRATEGY_INSTANCE_NOT_YOURS"
+        OPERATE_NOT_SUPPORTED_FOR_CURRENT_STATUS = "OPERATE_NOT_SUPPORTED_FOR_CURRENT_STATUS"
+        OPERATE_NOT_SUPPORTED = "OPERATE_NOT_SUPPORTED"
+
+        # 策略
+        STATUS_RUNNING_FORBID_START = "STATUS_RUNNING_FORBID_START"
+        STATUS_PAUSED_FORBID_PAUSE = "STATUS_PAUSED_FORBID_PAUSE"
+        STATUS_STOPPING_FORBID_STOP = "STATUS_STOPPING_FORBID_STOP"
+        STATUS_STOPPED_FORBID_FINISH_STOP = "STATUS_STOPPED_FORBID_FINISH_STOP"
+        STATUS_TRANSITION_FORBIDDEN = "STATUS_TRANSITION_FORBIDDEN"
+        STATUS_UNBINDING_FORBID_UNBIND = "STATUS_UNBINDING_FORBID_UNBIND"
+        STATUS_UNBOUND_FORBID_FINISH_UNBIND = "STATUS_UNBOUND_FORBID_FINISH_UNBIND"
+
+        # 回测
+        BACKTEST_CREATE_SUCCESS         = "BACKTEST_CREATE_SUCCESS"
+        BACKTEST_CREATE_FAILED          = "BACKTEST_CREATE_FAILED"
+        BACKTEST_GET_LIST_FAILED        = "BACKTEST_GET_LIST_FAILED"
+        BACKTEST_GET_LIST_SUCCESS       = "BACKTEST_GET_LIST_SUCCESS"
+        BACKTEST_DELETE_SUCCESS         = "BACKTEST_DELETE_SUCCESS"
+        BACKTEST_DELETE_FAILED          = "BACKTEST_DELETE_FAILED"
+        BACKTEST_TIME_RANGE_GET_SUCCESS = "BACKTEST_TIME_RANGE_GET_SUCCESS"
+        BACKTEST_DELETE_SUCCESS         = "BACKTEST_DELETE_SUCCESS"
+        BACKTEST_DELETE_FAILED          = "BACKTEST_DELETE_FAILED"
+        BACKTEST_RESULT_GET_SUCCESS     = "BACKTEST_RESULT_GET_SUCCESS"
+        BACKTEST_RESULT_GET_FAILED      = "BACKTEST_RESULT_GET_FAILED"
+
+
+    class StrategyHistory:
+        STRATEGY_HISTORY_LIST_GET_SUCCESS = "STRATEGY_HISTORY_LIST_GET_SUCCESS"
+        POSITION_OVERVIEW_GET_SUCCESS = "POSITION_OVERVIEW_GET_SUCCESS"
+
+
+    class Profit:
+        STRATEGY_PROFIT_SUMMARY_GET_SUCCESS = "STRATEGY_PROFIT_SUMMARY_GET_SUCCESS"
+        STRATEGY_DAILY_PROFIT_LIST_GET_SUCCESS = "STRATEGY_DAILY_PROFIT_LIST_GET_SUCCESS"
+
+
+    @classmethod
+    def is_message_key(cls, key: str) -> bool:
+        """检查字符串是否是有效的消息键（自动识别所有内部类，无需维护）"""
+        for attr_name in dir(cls):
+            # 跳过系统内置属性 __xxx__
+            if attr_name.startswith("__"):
+                continue
+            
+            attr = getattr(cls, attr_name)
+            # 只处理我们自己写的内部类
+            if isinstance(attr, type):
+                for sub_attr_name in dir(attr):
+                    if sub_attr_name.startswith("__"):
+                        continue
+                    value = getattr(attr, sub_attr_name)
+                    if isinstance(value, str) and value == key:
+                        return True
+        return False

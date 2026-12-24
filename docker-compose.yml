@@ -1,0 +1,125 @@
+services:
+  alpha-chain-x:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: alpha-chain-x:latest
+    volumes:
+      - ./logs:/app/logs
+    ports:
+      - "${EXTERNAL_PORT}:${PORT}"
+    container_name: alpha-chain-x
+    env_file: .env
+    environment:
+      - RUN_MODE=api
+      - PYTHONPATH=/app
+      - PORT=${PORT}
+      - EXTERNAL_PORT=${EXTERNAL_PORT}
+      - HOST=${HOST}
+      - WORKERS=${WORKERS}
+      - PROJECT_NAME=${PROJECT_NAME}
+      - TZ=Asia/Shanghai
+      - LANG=C.UTF-8
+      - HTTP_PROXY=http://host.docker.internal:${PROXY_PORT}
+      - HTTPS_PROXY=http://host.docker.internal:${PROXY_PORT}
+      - NO_PROXY=redis,db,localhost,127.0.0.1
+
+  alpha-chain-x-collector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: alpha-chain-x-collector:latest
+    volumes:
+      - ./logs:/app/logs
+    container_name: alpha-chain-x-collector
+    env_file: .env
+    environment:
+      - PYTHONPATH=/app
+      - TZ=Asia/Shanghai
+      - LANG=C.UTF-8
+      - HTTP_PROXY=http://host.docker.internal:${PROXY_PORT}
+      - HTTPS_PROXY=http://host.docker.internal:${PROXY_PORT}
+      - NO_PROXY=redis,db,localhost,127.0.0.1,host.docker.internal
+      - RUN_MODE=collector
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: always
+
+  alpha-chain-x-backtest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: alpha-chain-x:latest
+    container_name: alpha-chain-x-backtest
+    volumes:
+      - ./logs:/app/logs
+    env_file: .env
+    environment:
+      - PYTHONPATH=/app
+      - TZ=Asia/Shanghai
+      - LANG=C.UTF-8
+      - HTTP_PROXY=http://host.docker.internal:${PROXY_PORT}
+      - HTTPS_PROXY=http://host.docker.internal:${PROXY_PORT}
+      - NO_PROXY=redis,db,localhost,127.0.0.1
+      - BACKTEST_WORKER=true
+      - RUN_MODE=backtest
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:18
+    container_name: alpha-chain-db
+    env_file: .env
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - app-db-data:/var/lib/postgresql/data/pgdata
+    ports:
+      - "${POSTGRES_EXTERNAL_PORT}:${POSTGRES_INTERNAL_PORT}"
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+
+  redis:
+    image: redis:8.6.2-alpine
+    container_name: alpha-chain-redis
+    command: redis-server --requirepass ${REDIS_PASSWORD} --bind 0.0.0.0 --protected-mode yes --port ${REDIS_INTERNAL_PORT}
+    ports:
+      - "${REDIS_EXTERNAL_PORT}:${REDIS_INTERNAL_PORT}"
+    volumes:
+      - redis-data:/data
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+
+  nginx:
+    image: nginx:1.27-alpine
+    environment:
+      - TZ=Asia/Shanghai
+    container_name: alpha-chain-nginx
+    ports:
+      - "${NGINX_HTTP_PORT}:80"
+      - "${NGINX_HTTPS_PORT}:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - /etc/letsencrypt:/etc/letsencrypt
+      - ./nginx/logs:/var/log/nginx
+    restart: always
+    depends_on:
+      - alpha-chain-x
+
+volumes:
+  app-db-data:
+  redis-data:
