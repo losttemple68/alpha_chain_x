@@ -49,6 +49,7 @@ class ProfitBase(BaseSQLModel):
         self.total_trading_fee = DECIMAL_ZERO
         self.total_funding_fee = DECIMAL_ZERO
         self.cumulative_turnover = DECIMAL_ZERO
+        self.date = datetime.now()
 
     # ===================== 方法 =====================
     def update_profit_stat(

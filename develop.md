@@ -15,6 +15,7 @@
 | 8000 | 主 API 服务 | 后端接口，Nginx 转发 |
 | 6379 | Redis | redis缓存,开放后Navicat可连 |
 | 5432 | PostgreSQL | 主数据库 ,开放后Navicat可连 |
+| 5544 | 接口文档 | 接口文档端口 |
 
 ## 一、基础用户与 SSH 配置（不需要可直接跳到第二节）
 
@@ -196,6 +197,11 @@ uv run alembic upgrade head
 
 # 6. 拉起回测服务
 ./3.start-backtest.sh
+```
+
+### 接口文档：
+```
+http://208.87.207.1:5544/docs
 ```
 
 说明：

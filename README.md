@@ -2,14 +2,16 @@
 
 数字货币量化交易系统，支持币安现货、合约网格策略，集成行情采集、指标计算、策略引擎、订单管理、盈亏统计与独立隔离回测。
 
-> 作者：losttemple  
+> 作者：losttemple  
 > 更新日期：2026-12-24  
 > 后端：https://github.com/losttemple68/alpha_chain_x  
-> 环境搭建: https://github.com/losttemple68/alpha_chain_x/blob/main/develop.md  
-> 策略文档: https://github.com/losttemple68/alpha_chain_x/blob/main/docs/%E7%BD%91%E6%A0%BC%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3.pdf  
+> 后端gitcode: https://gitcode.com/lstpl/alpha_chain_x  
+> 环境搭建: [develop.md](./develop.md)   
+> 策略文档: [网格交易策略说明文档.pdf](./docs/网格交易策略说明文档.pdf)  
 > 前端：https://github.com/losttemple68/alpha-web  
-> 项目介绍: https://youtu.be/P-Sq1-2jiT4
-
+> 前端gitcode: https://gitcode.com/lstpl/alpha-web  
+> 项目介绍: https://youtu.be/P-Sq1-2jiT4  
+> B站: [bilibili.com/video/BV1ow2Ez2Eht/](https://www.bilibili.com/video/BV1ow2Ez2Eht/?vd_source=cd550347a64cbbe134ca56af6497d22c)
 
 ## ✨ 功能清单
 - 币安现货、合约实时行情接入
